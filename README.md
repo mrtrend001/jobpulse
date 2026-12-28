@@ -15,9 +15,9 @@ Applying to internships means reading dozens of long postings and guessing which
 - **Strict structured extraction.** Every analysis is validated against the Pydantic model `JobAnalysis` (`skills`, `role_type`, `mentions_sponsorship`, `experience_level`, `summary`). `role_type` is a closed `Literal` of `backend | fullstack | ai_ml | data | security | other`, so bad output cannot silently enter the database or API.
 - **Pluggable LLM with a zero-key fallback.** With `OPENAI_API_KEY` set, `analyze_openai()` calls the Chat Completions API with `response_format: json_schema` and `strict: true`, then re-validates the result with Pydantic. Without a key, or if the API call fails, `analyze_local()` runs a deterministic engine: a canonical skill taxonomy with aliases and word-boundary regexes, a weighted role classifier, and sponsorship / experience detectors. Every response reports which engine produced it (`openai` or `local`).
 - **Resume-to-job matching with skill gaps.** `match_resume()` blends skill overlap (68%) with text similarity (32%): OpenAI embeddings (`text-embedding-3-small`) when a key is present, otherwise a TF-IDF + cosine implementation written from scratch. Each match returns a 0–100 score, `matched_skills`, `missing_skills`, and a short explanation.
-- **Real job-board ingestion.** `POST /api/sync` reads the public Greenhouse boards API (Stripe, Discord, Coinbase, Databricks, Figma, Cloudflare, and more) and the Palantir Lever board, keeps only technical intern / co-op titles, strips HTML, and deduplicates on a unique `external_id` (`greenhouse:<board>:<id>` / `lever:<board>:<id>`), so repeated syncs never create duplicates.
-- **Evaluation benchmark.** `evals/run_eval.py` scores the analyzer on 22 hand-labeled internship postings and reports schema validity, skill precision / recall / F1, role accuracy, and p50 / p95 latency.
-- **Tests and CI.** A `pytest` suite (12 tests) covers the API, filters, analysis, matching, validation errors, sync deduplication, and storage fallback. GitHub Actions runs it on every push and pull request.
+- **Real job-board ingestion.** `POST /api/sync` reads the public Greenhouse boards API (Stripe, Discord, Coinbase, Databricks, Figma, Cloudflare, Anthropic, Reddit, GitLab, and more) and the Palantir Lever board, keeps only technical intern / co-op titles, strips HTML, and deduplicates on a unique `external_id` (`greenhouse:<board>:<id>` / `lever:<board>:<id>`), so repeated syncs never create duplicates.
+- **Evaluation benchmark.** `evals/run_eval.py` scores the analyzer on 25 hand-labeled internship postings and reports schema validity, skill precision / recall / F1, role accuracy, and p50 / p95 latency.
+- **Tests and CI.** A `pytest` suite (22 tests) covers the API, filters, analysis, matching, validation errors, sync deduplication, storage fallback, and edge cases such as empty resume input and repeated IDs within one sync. GitHub Actions runs it on every push and pull request.
 
 ## Evaluation results
 
@@ -25,14 +25,14 @@ Latest benchmark of the local deterministic engine (no API key), from `evals/lat
 
 | Metric | Result |
 | --- | --- |
-| Labeled postings | 22 |
+| Labeled postings | 25 |
 | Schema validity | 100.0% |
-| Skill precision | 0.9949 |
+| Skill precision | 0.9956 |
 | Skill recall | 1.0000 |
-| Skill F1 | 0.9973 |
+| Skill F1 | 0.9976 |
 | Role accuracy | 100.0% |
-| Latency p50 | 0.603 ms |
-| Latency p95 | 0.855 ms |
+| Latency p50 | 0.356 ms |
+| Latency p95 | 0.419 ms |
 
 Latency depends on the machine, so re-running the benchmark can change the latency rows slightly; the accuracy metrics are deterministic.
 
@@ -82,6 +82,33 @@ jobpulse/
 | `GET` | `/api/evals` | Latest benchmark results |
 | `GET` | `/docs` | Interactive OpenAPI docs |
 
+### Examples
+
+With the server running on port 8000:
+
+```bash
+# Health check and active engine
+curl http://127.0.0.1:8000/api/health
+
+# Pull fresh internships from the public boards
+curl -X POST http://127.0.0.1:8000/api/sync
+
+# Search and filter jobs
+curl "http://127.0.0.1:8000/api/jobs?search=backend&role_type=backend&skill=Python&limit=10"
+
+# Job detail, then run structured analysis
+curl http://127.0.0.1:8000/api/jobs/1
+curl -X POST http://127.0.0.1:8000/api/jobs/1/analyze
+
+# Rank jobs against a resume
+curl -X POST http://127.0.0.1:8000/api/match \
+  -H "Content-Type: application/json" \
+  -d '{"resume_text": "CS student. Skills: Python, FastAPI, SQL, Docker, Git."}'
+
+# Latest benchmark results
+curl http://127.0.0.1:8000/api/evals
+```
+
 ## Quick Start
 
 Requires Python 3.11+.
@@ -123,7 +150,7 @@ python evals/run_eval.py
 
 ## Web UI
 
-- **Explore jobs:** search, company / role / skill / sponsorship filters, a live sync button, skill tags, and a details drawer with on-demand analysis.
+- **Explore jobs:** search (press `/` to focus it), company / role / skill / sponsorship filters, a live sync button, skill tags, and a details drawer with on-demand analysis.
 - **Resume matcher:** paste a resume or load a sample CS student resume, then review ranked 0–100 scores with matched and missing skills.
 - **Evals & architecture:** the benchmark results and a short system overview.
 

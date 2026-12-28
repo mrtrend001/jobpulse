@@ -5,9 +5,9 @@
   "skill_recall": 1.0,
   "skill_f1": 0.9976,
   "role_accuracy": 1.0,
-  "latency_p50_ms": 0.321,
-  "latency_p95_ms": 0.39,
+  "latency_p50_ms": 0.356,
+  "latency_p95_ms": 0.419,
   "engine": "local",
-  "generated_at": "2026-12-28T18:13:39.970249+00:00",
+  "generated_at": "2026-12-28T18:14:47.494945+00:00",
   "notes": "Local deterministic analyzer on the labeled internship set. OpenAI is optional and not required for this benchmark."
 }
