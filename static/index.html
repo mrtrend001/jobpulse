@@ -57,7 +57,8 @@
           <form id="filters" class="filters">
             <label class="grow">
               Search
-              <input id="searchInput" type="search" placeholder="backend, LLM, Stripe…" />
+              <input id="searchInput" type="search" placeholder="backend, LLM, Stripe…" aria-keyshortcuts="/" />
+              <span class="hint">Press <kbd>/</kbd> to search</span>
             </label>
             <label>
               Company
@@ -88,10 +89,12 @@
           </form>
 
           <div class="meta-row">
-            <p id="jobCount">Loading internships…</p>
+            <p id="jobCount" aria-live="polite">Loading internships…</p>
             <p id="syncStatus" class="muted"></p>
           </div>
-          <div id="jobGrid" class="job-grid"></div>
+          <div id="jobGrid" class="job-grid" aria-busy="true">
+            <p class="muted loading-state">Loading internships…</p>
+          </div>
         </section>
 
         <section id="view-match" class="view">

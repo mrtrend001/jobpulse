@@ -414,3 +414,54 @@ textarea {
     padding-top: 0;
   }
 }
+
+.hint {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+kbd {
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 5px;
+  font: inherit;
+  font-size: 0.74rem;
+  background: #fffdf8;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.badge {
+  border: 1px solid rgba(15, 110, 86, 0.22);
+}
+
+.badge.role {
+  border-color: rgba(23, 33, 28, 0.12);
+}
+
+.loading-state {
+  grid-column: 1 / -1;
+  padding: 28px 8px;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 253, 248, 0.7);
+}
+
+.empty-title {
+  font-weight: 700;
+  margin: 0 0 6px;
+}

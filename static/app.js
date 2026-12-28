@@ -76,7 +76,12 @@ function renderJobs(jobs) {
   const grid = $("jobGrid");
   grid.replaceChildren();
   if (!jobs.length) {
-    grid.append(el("p", "muted", "No internships match these filters."));
+    const empty = el("div", "empty-state");
+    empty.append(el("p", "empty-title", "No internships match these filters."));
+    empty.append(
+      el("p", "muted", "Try a broader search, or clear the company, role, and skill filters.")
+    );
+    grid.append(empty);
     return;
   }
   for (const job of jobs) {
@@ -112,6 +117,10 @@ function fillCompanies(jobs) {
 }
 
 async function loadJobs() {
+  const grid = $("jobGrid");
+  if (!grid.children.length || grid.querySelector(".loading-state")) {
+    grid.setAttribute("aria-busy", "true");
+  }
   const params = new URLSearchParams();
   const search = $("searchInput").value.trim();
   const company = $("companyFilter").value;
@@ -127,6 +136,7 @@ async function loadJobs() {
   state.jobs = data.jobs;
   $("jobCount").textContent = `${data.total} internship${data.total === 1 ? "" : "s"}`;
   renderJobs(data.jobs);
+  $("jobGrid").setAttribute("aria-busy", "false");
   if (!company && !search && !role && !skill && !$("sponsorFilter").checked) {
     fillCompanies(data.jobs);
   }
@@ -305,7 +315,32 @@ $("sampleResumeBtn").addEventListener("click", () => {
 });
 $("matchBtn").addEventListener("click", runMatch);
 
+function isTypingTarget(target) {
+  if (!target) return false;
+  const tag = target.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !isTypingTarget(event.target)) {
+    event.preventDefault();
+    setView("explore");
+    $("searchInput").focus();
+    return;
+  }
+  if (event.key !== "Escape") return;
+  if (!$("drawer").classList.contains("hidden")) {
+    closeDrawer();
+  } else if (document.activeElement === $("searchInput") && $("searchInput").value) {
+    $("searchInput").value = "";
+    loadJobs().catch((error) => showToast(error.message));
+  }
+});
+
 loadHealth();
 loadJobs().catch((error) => {
   $("jobCount").textContent = error.message;
+  const grid = $("jobGrid");
+  grid.setAttribute("aria-busy", "false");
+  grid.replaceChildren(el("p", "muted", "Could not load internships. Refresh the page to try again."));
 });
