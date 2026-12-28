@@ -196,5 +196,32 @@
     "skills": ["Java", "React", "REST", "MySQL", "Git", "CI/CD"],
     "role_type": "backend",
     "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-23",
+    "company": "GitLab",
+    "title": "Backend Engineering Intern, Co-op",
+    "description": "Develop Ruby backend services and REST APIs backed by PostgreSQL and Redis. You will work with Docker, Kubernetes, and GitLab CI/CD on Linux. Visa sponsorship is available.",
+    "skills": ["Ruby", "REST", "PostgreSQL", "Redis", "Docker", "Kubernetes", "CI/CD", "Linux"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-24",
+    "company": "Samsara",
+    "title": "Machine Learning Intern",
+    "description": "Train and deploy computer vision and deep learning models using Python, PyTorch, and TensorFlow on AWS. Experience with NumPy and Pandas is expected. We are unable to sponsor visas.",
+    "skills": ["Computer Vision", "Deep Learning", "Python", "PyTorch", "TensorFlow", "AWS", "NumPy", "Pandas", "Machine Learning"],
+    "role_type": "ai_ml",
+    "mentions_sponsorship": false
+  },
+  {
+    "id": "eval-25",
+    "company": "Pinterest",
+    "title": "Data Engineering Intern",
+    "description": "Build ETL pipelines and data warehouse jobs with Python, SQL, and Spark on AWS. Coursework in data structures is helpful. This internship does not provide visa sponsorship.",
+    "skills": ["Python", "SQL", "Spark", "AWS", "Data Structures"],
+    "role_type": "data",
+    "mentions_sponsorship": false
   }
 ]
