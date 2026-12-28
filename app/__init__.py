@@ -1,0 +1,1 @@
+"""JobPulse application package."""
