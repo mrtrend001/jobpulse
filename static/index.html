@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobPulse — Internship intelligence for CS students</title>
+    <meta property="og:title" content="JobPulse" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="description"
+      content="JobPulse syncs live tech internships, extracts skills, and matches a CS resume against backend, full-stack, and AI roles."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="pulse" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Internship intelligence</p>
+            <h1>JobPulse</h1>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Primary">
+          <button class="tab active" data-view="explore">Explore jobs</button>
+          <button class="tab" data-view="match">Resume matcher</button>
+          <button class="tab" data-view="evals">Evals & architecture</button>
+        </nav>
+        <div class="engine-pill" id="enginePill">Engine: local</div>
+      </header>
+
+      <main>
+        <section id="view-explore" class="view active">
+          <div class="hero">
+            <div>
+              <h2>Live internships, structured for a CS search.</h2>
+              <p>
+                Browse seeded tech and AI internships, filter by company, role, or skill, then pull
+                fresh postings from public Greenhouse and Lever boards.
+              </p>
+            </div>
+            <button id="syncBtn" class="primary">Sync live jobs</button>
+          </div>
+
+          <form id="filters" class="filters">
+            <label class="grow">
+              Search
+              <input id="searchInput" type="search" placeholder="backend, LLM, Stripe…" />
+            </label>
+            <label>
+              Company
+              <select id="companyFilter">
+                <option value="">All companies</option>
+              </select>
+            </label>
+            <label>
+              Role
+              <select id="roleFilter">
+                <option value="">All roles</option>
+                <option value="backend">Backend</option>
+                <option value="fullstack">Full stack</option>
+                <option value="ai_ml">AI / ML</option>
+                <option value="data">Data</option>
+                <option value="security">Security</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label>
+              Skill
+              <input id="skillFilter" type="text" placeholder="Python" />
+            </label>
+            <label class="check">
+              <input id="sponsorFilter" type="checkbox" />
+              Sponsorship only
+            </label>
+          </form>
+
+          <div class="meta-row">
+            <p id="jobCount">Loading internships…</p>
+            <p id="syncStatus" class="muted"></p>
+          </div>
+          <div id="jobGrid" class="job-grid"></div>
+        </section>
+
+        <section id="view-match" class="view">
+          <div class="hero">
+            <div>
+              <h2>Match a resume to the current board.</h2>
+              <p>
+                Paste a resume to rank internships from 0–100. Matched skills appear in green;
+                missing skills appear in amber. Results say whether OpenAI or the local engine ran.
+              </p>
+            </div>
+          </div>
+          <div class="match-layout">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Resume</h3>
+                <button id="sampleResumeBtn" class="ghost" type="button">
+                  Load sample CS student resume
+                </button>
+              </div>
+              <textarea
+                id="resumeInput"
+                rows="18"
+                placeholder="Paste resume text here…"
+              ></textarea>
+              <button id="matchBtn" class="primary" type="button">Rank internships</button>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Ranked matches</h3>
+                <p id="matchEngine" class="muted"></p>
+              </div>
+              <div id="matchResults" class="match-results">
+                <p class="muted">Load the sample resume or paste your own, then rank internships.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-evals" class="view">
+          <div class="hero">
+            <div>
+              <h2>Measured extraction, not a slide of claims.</h2>
+              <p>
+                These numbers come from <code>evals/run_eval.py</code> against a labeled internship
+                set. Schema validity, skill F1, role accuracy, and latency are written to
+                <code>evals/latest_results.json</code>.
+              </p>
+            </div>
+          </div>
+          <div id="evalCards" class="eval-grid"></div>
+          <div class="arch panel">
+            <h3>Architecture</h3>
+            <ol>
+              <li>FastAPI serves the JSON API, OpenAPI docs at <a href="/docs">/docs</a>, and this UI.</li>
+              <li>SQLite + SQLAlchemy persist jobs, with uniqueness on <code>external_id</code>.</li>
+              <li>
+                <code>POST /api/sync</code> reads public Greenhouse and Lever boards, keeps technical
+                intern and co-op titles, and skips duplicates.
+              </li>
+              <li>
+                Analysis uses OpenAI structured outputs when <code>OPENAI_API_KEY</code> is set.
+                Otherwise a deterministic skill taxonomy and role classifier run locally.
+              </li>
+              <li>
+                Resume matching blends skill overlap with embedding cosine similarity, or TF-IDF
+                cosine similarity when no key is configured.
+              </li>
+            </ol>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-card">
+        <button id="closeDrawer" class="ghost close" type="button">Close</button>
+        <p id="drawerCompany" class="eyebrow"></p>
+        <h2 id="drawerTitle"></h2>
+        <p id="drawerMeta" class="muted"></p>
+        <div id="drawerBadges" class="badges"></div>
+        <p id="drawerSummary"></p>
+        <div id="drawerSkills" class="tags"></div>
+        <pre id="drawerDescription"></pre>
+        <div class="drawer-actions">
+          <button id="analyzeBtn" class="primary" type="button">Analyze posting</button>
+          <a id="drawerLink" class="ghost" href="#" target="_blank" rel="noopener noreferrer">Open posting</a>
+        </div>
+        <p id="drawerEngine" class="muted"></p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+"""Storage path tests for read-only hosts."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from app import config
+
+
+def test_database_path_falls_back_when_data_dir_is_read_only(tmp_path, monkeypatch):
+    readonly = tmp_path / "data"
+    readonly.mkdir()
+    readonly.chmod(0o555)
+    monkeypatch.delenv("JOBPULSE_DB", raising=False)
+    monkeypatch.setattr(config, "DATA_DIR", readonly)
+    monkeypatch.setattr(config, "DEFAULT_DB_PATH", readonly / "jobpulse.db")
+    try:
+        assert config.database_path() == Path("/tmp/jobpulse.db")
+    finally:
+        readonly.chmod(0o755)

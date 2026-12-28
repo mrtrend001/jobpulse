@@ -1,0 +1,200 @@
+[
+  {
+    "id": "eval-01",
+    "company": "Stripe",
+    "title": "Software Engineering Intern, Backend",
+    "description": "Build backend APIs in Java and Ruby. You will use PostgreSQL, Redis, AWS, Docker, and Git. Strong algorithms and distributed systems fundamentals are required. Visa sponsorship is available.",
+    "skills": ["Java", "Ruby", "PostgreSQL", "Redis", "AWS", "Docker", "Git", "Algorithms", "Distributed Systems"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-02",
+    "company": "Discord",
+    "title": "Backend Engineering Intern",
+    "description": "Write Python and Rust services backed by PostgreSQL and Kafka. Comfort with Linux and Docker is expected. This internship does not provide visa sponsorship.",
+    "skills": ["Python", "Rust", "PostgreSQL", "Kafka", "Linux", "Docker"],
+    "role_type": "backend",
+    "mentions_sponsorship": false
+  },
+  {
+    "id": "eval-03",
+    "company": "Figma",
+    "title": "Software Engineer Intern, Full Stack",
+    "description": "Ship full-stack product features with TypeScript, React, and Node.js. The stack includes PostgreSQL and AWS. Git experience is required. Sponsorship available.",
+    "skills": ["TypeScript", "React", "Node.js", "PostgreSQL", "AWS", "Git"],
+    "role_type": "fullstack",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-04",
+    "company": "Scale AI",
+    "title": "Machine Learning Research Intern",
+    "description": "Train models with Python, PyTorch, NumPy, and Pandas. You will experiment with LLMs, transformers, and retrieval-augmented generation. Deep learning research experience is expected. We sponsor visas.",
+    "skills": ["Python", "PyTorch", "NumPy", "Pandas", "LLMs", "Transformers", "RAG", "Deep Learning"],
+    "role_type": "ai_ml",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-05",
+    "company": "Databricks",
+    "title": "Data Science Intern",
+    "description": "Analyze product data with Python, SQL, Pandas, Spark, and scikit-learn. The role combines analytics and machine learning. Visa sponsorship is available.",
+    "skills": ["Python", "SQL", "Pandas", "Spark", "scikit-learn", "Machine Learning"],
+    "role_type": "data",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-06",
+    "company": "Figma",
+    "title": "Security Engineer Intern",
+    "description": "Review application security issues, work with OAuth and cryptography, and write Python tooling on Linux. This internship does not sponsor visas.",
+    "skills": ["Application Security", "OAuth", "Cryptography", "Python", "Linux"],
+    "role_type": "security",
+    "mentions_sponsorship": false
+  },
+  {
+    "id": "eval-07",
+    "company": "Coinbase",
+    "title": "Software Engineer Intern, Platform",
+    "description": "Write Go and Java services and design REST and gRPC APIs. You will use Kubernetes, AWS, and Terraform. Coursework in algorithms is expected. Visa sponsorship is available.",
+    "skills": ["Go", "Java", "REST", "gRPC", "Kubernetes", "AWS", "Terraform", "Algorithms"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-08",
+    "company": "Cloudflare",
+    "title": "Systems Engineering Intern",
+    "description": "Write Go and Rust, debug Linux services, and operate a global network. Docker and Kubernetes are helpful. This role is unable to sponsor visas.",
+    "skills": ["Go", "Rust", "Linux", "Docker", "Kubernetes"],
+    "role_type": "backend",
+    "mentions_sponsorship": false
+  },
+  {
+    "id": "eval-09",
+    "company": "Asana",
+    "title": "Software Engineer Intern",
+    "description": "This full-stack internship uses TypeScript and React on the frontend and Python services with PostgreSQL on the backend. We offer visa sponsorship.",
+    "skills": ["TypeScript", "React", "Python", "PostgreSQL"],
+    "role_type": "fullstack",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-10",
+    "company": "Duolingo",
+    "title": "AI Research Intern",
+    "description": "Work with Python, PyTorch, NLP, transformers, and LLMs. Deep learning research experience is required. Visa sponsorship is available.",
+    "skills": ["Python", "PyTorch", "NLP", "Transformers", "LLMs", "Deep Learning"],
+    "role_type": "ai_ml",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-11",
+    "company": "Lyft",
+    "title": "Data Science Intern, Algorithms",
+    "description": "Use Python, SQL, Pandas, and machine learning to improve marketplace algorithms. Sponsorship available.",
+    "skills": ["Python", "SQL", "Pandas", "Machine Learning", "Algorithms"],
+    "role_type": "data",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-12",
+    "company": "Cloudflare",
+    "title": "Security Intern",
+    "description": "Work on application security and abuse detection. Write Go or Python tools and use Linux and cryptography. Visa sponsorship available.",
+    "skills": ["Application Security", "Go", "Python", "Linux", "Cryptography"],
+    "role_type": "security",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-13",
+    "company": "Datadog",
+    "title": "Software Engineering Intern",
+    "description": "Build observability services in Go and Java. You will use Kafka, Kubernetes, and distributed systems. Algorithms coursework is expected. Visa sponsorship is available.",
+    "skills": ["Go", "Java", "Kafka", "Kubernetes", "Distributed Systems", "Algorithms"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-14",
+    "company": "Vercel",
+    "title": "Software Engineer Intern",
+    "description": "Write TypeScript, contribute to Next.js, and work across React and Node.js. Git and CI/CD are daily tools. This internship does not sponsor visas.",
+    "skills": ["TypeScript", "Next.js", "React", "Node.js", "Git", "CI/CD"],
+    "role_type": "fullstack",
+    "mentions_sponsorship": false
+  },
+  {
+    "id": "eval-15",
+    "company": "Instacart",
+    "title": "Machine Learning Engineer Intern",
+    "description": "Productionize ranking models with Python, PyTorch, Spark, AWS, and SQL. Machine learning experience is required. We sponsor visas.",
+    "skills": ["Python", "PyTorch", "Spark", "AWS", "SQL", "Machine Learning"],
+    "role_type": "ai_ml",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-16",
+    "company": "MongoDB",
+    "title": "Software Engineer Intern",
+    "description": "Write C++, Go, or Java and study distributed systems. Algorithms, data structures, and Linux are important. Visa sponsorship available.",
+    "skills": ["C++", "Go", "Java", "Distributed Systems", "Algorithms", "Data Structures", "Linux"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-17",
+    "company": "Dropbox",
+    "title": "Backend Software Engineer Intern",
+    "description": "Write Go and Python backend services using MySQL and Redis. Docker, Kubernetes, and AWS appear throughout the stack. We offer visa sponsorship.",
+    "skills": ["Go", "Python", "MySQL", "Redis", "Docker", "Kubernetes", "AWS"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-18",
+    "company": "Robinhood",
+    "title": "Software Engineer Intern",
+    "description": "Build backend services in Python and Go with PostgreSQL and Kafka. Linux, algorithms, and data structures are important. Visa sponsorship available.",
+    "skills": ["Python", "Go", "PostgreSQL", "Kafka", "Linux", "Algorithms", "Data Structures"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-19",
+    "company": "Anthropic",
+    "title": "Research Engineer Intern",
+    "description": "Train and evaluate large language models with Python and PyTorch. Experience with transformers, LLMs, Linux, and distributed systems is valued. Visa sponsorship is available.",
+    "skills": ["Python", "PyTorch", "Transformers", "LLMs", "Linux", "Distributed Systems"],
+    "role_type": "ai_ml",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-20",
+    "company": "Brex",
+    "title": "Software Engineer Intern",
+    "description": "Develop backend services in Kotlin or Python, design REST APIs, and work with PostgreSQL. Docker, Git, and CI/CD are part of the stack. We will sponsor visas.",
+    "skills": ["Kotlin", "Python", "REST", "PostgreSQL", "Docker", "Git", "CI/CD"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-21",
+    "company": "Palantir",
+    "title": "Forward Deployed Software Engineer, Internship",
+    "description": "Write Python, Java, or TypeScript, build APIs, and reason about system design. Git and Linux are expected. Visa sponsorship is available.",
+    "skills": ["Python", "Java", "TypeScript", "System Design", "Git", "Linux"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  },
+  {
+    "id": "eval-22",
+    "company": "Airbnb",
+    "title": "Software Engineering Intern",
+    "description": "Work across Java services and React frontends, design REST APIs, and query MySQL. The team uses Git and CI/CD. We offer visa sponsorship.",
+    "skills": ["Java", "React", "REST", "MySQL", "Git", "CI/CD"],
+    "role_type": "backend",
+    "mentions_sponsorship": true
+  }
+]
