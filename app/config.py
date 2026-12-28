@@ -32,6 +32,9 @@ GREENHOUSE_BOARDS = (
     "instacart",
     "dropbox",
     "vercel",
+    "anthropic",
+    "reddit",
+    "gitlab",
 )
 
 LEVER_BOARDS = ("palantir",)
